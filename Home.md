@@ -1,4 +1,4 @@
-# 1. Página Principal (Home)
+# 1. Página Principal (Home)<br><br>
 
 ## Título del Proyecto<br>
 Parchís – Implementación con Arquitectura Blackboard
