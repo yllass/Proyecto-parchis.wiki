@@ -1,4 +1,4 @@
-# 1. Página Principal (Home)__
+# 1. Página Principal (Home)
 
 
 ## Título del Proyecto
