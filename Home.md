@@ -1,6 +1,5 @@
 # 1. Página Principal (Home)
 
-␣␣
 
 ## Título del Proyecto
 Parchís – Implementación con Arquitectura Blackboard
