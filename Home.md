@@ -7,16 +7,13 @@ Arquitectura de Software
 
 
 ## Integrantes del Equipo
-<html>
-<body>
-<!--StartFragment-->
+
 Nombre Completo | ID | Rol
+
 Esther Alicia Félix Gil | 252369 | Programadora
 
+Javier Sabdiel Zamudio Corona | 251925 | Programador
 
-<!--EndFragment-->
-</body>
-</html>
 
 ## Enlace al Repositorio del Código
 [text](url)https://github.com/yllass/Proyecto-parchis
