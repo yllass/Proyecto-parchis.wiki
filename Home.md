@@ -1,251 +1,144 @@
-# DOCUMENTACIÓN DEL PROYECTO – PARCHÍS (ARQUITECTURA BLACKBOARD)
+# 1. Página Principal (Home)
 
-(Archivo completo para luego separar en páginas del Wiki)
-
-## 1. Página Principal (Home)
-Título del Proyecto
-
-
+## Título del Proyecto
 Parchís – Implementación con Arquitectura Blackboard
 
-
-Nombre del Curso
-
-
+## Nombre del Curso
 Arquitectura de Software
 
-
-Integrantes del Equipo
-
-
-Nombre completo – ID – Rol
-(Agregar tus nombres aquí)
-
-
-Enlace al Repositorio del Código
-
-(Agregar el enlace aquí)
-
-Descripción Breve del Proyecto
-
-
-Juego de Parchís desarrollado en Java, aplicando la arquitectura Blackboard. El sistema permite gestionar jugadores, fichas, movimientos, turnos y reglas del juego. Incluye interfaz gráfica, controladores y un módulo central (Blackboard) que coordina todos los componentes.
-
-
-## 2. Arquitectura del Sistema
-
-### 2.1 Diagrama de Componentes
-
-
-(Aquí debes añadir tu imagen del diagrama)
-
-
-### 2.2 Diagrama de Despliegue
-
-
-### (Aquí debes añadir tu imagen del diagrama)
-
-
-### 2.3 Descripción del Estilo Arquitectónico Asignado
-
-
-La arquitectura utilizada en el proyecto es Blackboard.
-Este estilo se basa en un espacio de datos central (el Blackboard) donde los componentes especializados depositan y consultan información para resolver un problema colaborativamente.
-
-
-### 2.4 Aplicación de la Arquitectura Blackboard en el Proyecto
-
-
-El Blackboard funciona como el estado central del juego: tablero, turnos, posiciones de fichas y reglas.
-
-
-Los módulos colaboradores (controladores, lógica de movimiento, reglas, validaciones) leen y escriben información en el Blackboard.
-
-
-El sistema avanza cuando los colaboradores detectan que su condición se cumple y aportan una solución parcial (movimiento válido, captura, salida de base, llegada a meta, etc.).
-
-
-El flujo del juego es emergente a partir de las contribuciones de los módulos.
-
-
-### 2.5 Componentes Principales y sus Responsabilidades
-Componente	Responsabilidad	Tecnología utilizada
-Servidor de Juego (Blackboard)	Mantiene estado del tablero, fichas, turnos, reglas	Java
-Cliente	Interfaz gráfica del usuario	Java Swing / JavaFX
-Gestor de Partidas	Control de sesiones, estado de partidas	SessionManager.java
-Controlador de Juego	Manejo de eventos, coordinación entre vista y modelo	ControladorJuego.java
-Motor de Reglas	Verifica movimientos válidos, colisiones, salidas	Java
-Módulo de Dado	Genera tiradas aleatorias	Java (Random)
-
-(Puedes añadir o quitar según tu proyecto.)
-
-## 3. Patrones de Diseño Aplicados
-
-### 3.1 Patrón MVC
-
-### 3.1.1 Diagrama UML (Modelo, Vista, Controlador)
-
-
-(Coloca tu diagrama aquí.)
-
-
-### 3.1.2 Clases que pertenecen al Modelo
-
-Jugador
-
-Ficha
-
-Tablero
-
-Dado
-
-Partida
-
-Turno
-
-Estado del Blackboard
-
-
-### 3.1.3 Clases que pertenecen a la Vista
-
-VistaConsola
-
-VistaGrafica
-
-Pantallas y elementos de UI
-
-
-### 3.1.4 Clases que pertenecen al Controlador
-
-ControladorJuego
-
-ControladorTablero
-
-ControladorTurno
-
-
-### 3.1.5 Justificación del Patrón MVC
-
-MVC permite separar la lógica del juego, la interfaz gráfica y los controladores.
-Esto reduce el acoplamiento, facilita actualizaciones independientes y mejora la mantenibilidad del proyecto.
-
-
-### 3.2 Patrón Dispatcher (Front Controller)
-
-### 3.2.1 Descripción del Patrón
-
-El Dispatcher controla todas las peticiones desde la vista hacia el sistema.
-Centraliza la ejecución de eventos del usuario y decide qué componente debe responder.
-
+## Integrantes del Equipo
+- Nombre completo – ID – Rol
+(Agregar aquí)
+
+## Enlace al Repositorio del Código
+(Agregar aquí)
+
+## Descripción Breve del Proyecto
+Juego de Parchís desarrollado en Java, utilizando el estilo arquitectónico Blackboard. El sistema administra jugadores, fichas, turnos y reglas a través de un módulo central, además de incluir interfaz gráfica y controladores independientes.
+
+md
+Copiar código
+# 2. Arquitectura del Sistema
+
+## 2.1 Diagrama de Componentes
+(Añadir imagen aquí)
+
+## 2.2 Diagrama de Despliegue
+(Añadir imagen aquí)
+
+## 2.3 Descripción del Estilo Arquitectónico Asignado
+El proyecto utiliza la arquitectura Blackboard. Este estilo se basa en un espacio central de datos (Blackboard) donde diversos módulos colaboran depositando información parcial para resolver un problema.
+
+## 2.4 Aplicación del Estilo Arquitectónico al Proyecto
+- El Blackboard mantiene el estado del juego: tablero, fichas, turnos, y reglas.
+- Los módulos colaboradores interpretan los datos y realizan operaciones (validar movimiento, aplicar reglas, actualizar posiciones).
+- El flujo no es secuencial, sino colaborativo según el estado del Blackboard.
+
+## 2.5 Componentes Principales y Responsabilidades
+
+| Componente | Responsabilidad | Tecnología utilizada |
+|-----------|------------------|----------------------|
+| Servidor de Juego (Blackboard) | Estado global del juego | Java |
+| Cliente | Interfaz gráfica de usuario | Java Swing / JavaFX |
+| Gestor de Partidas | Sesiones, estado de partidas | SessionManager.java |
+| Controlador de Juego | Manejo de eventos | ControladorJuego.java |
+| Motor de Reglas | Validación de reglas del Parchís | Java |
+| Módulo de Dado | Generación de tiradas | Random |
+
+md
+Copiar código
+# 3. Patrones de Diseño Aplicados
+
+## 3.1 Patrón MVC
+
+### 3.1.1 Diagrama UML
+(Añadir imagen aquí)
+
+### 3.1.2 Clases del Modelo
+- Jugador
+- Ficha
+- Tablero
+- Dado
+- Partida
+- Turno
+- Estado central (Blackboard)
+
+### 3.1.3 Clases de la Vista
+- VistaConsola
+- VistaGrafica
+- Pantallas de UI
+
+### 3.1.4 Clases del Controlador
+- ControladorJuego
+- ControladorTurno
+- ControladorTablero
+
+### 3.1.5 Justificación del Uso de MVC
+El patrón MVC separa la lógica, la interfaz y el control. Reduce acoplamiento, mejora la mantenibilidad y permite modificar partes del sistema sin afectar otras.
+
+## 3.2 Patrón Dispatcher (Front Controller)
+
+### 3.2.1 Descripción
+El Dispatcher centraliza todas las acciones del usuario desde la vista, decidiendo qué controlador maneja cada evento.
 
 ### 3.2.2 Ejemplo de Uso
+Cuando un jugador presiona “Lanzar Dado”:
+1. La Vista envía el evento al Dispatcher.
+2. El Dispatcher identifica la acción.
+3. Llama a ControladorJuego.
+4. Se actualiza el Blackboard.
+5. La Vista se actualiza con la nueva información.
 
-Cuando un jugador hace clic en Lanzar Dado:
+### 3.2.3 Beneficios
+- Centralización
+- Seguridad
+- Control de acciones
+- Trazabilidad
 
-La Vista envía la acción al Dispatcher.
+md
+Copiar código
+# 4. Diseño del Modelo Arquitectónico
 
-El Dispatcher identifica el evento.
+## 4.1 Diagrama de Clases UML
+(Agregar imagen)
 
-El ControladorJuego ejecuta la acción.
+## 4.2 Atributos y Métodos Clave
 
-El Blackboard se actualiza con el resultado.
-
-La Vista muestra el nuevo estado del juego.
-
-
-
-### 3.2.3 Beneficios del Dispatcher
-
-Centralización del flujo
-
-Mayor seguridad al validar acciones
-
-Registro y trazabilidad de movimientos
-
-Manejo uniforme de eventos
-
-
-
-## 4. Diseño del Modelo Arquitectónico
-
-### 4.1 Diagrama de Clases UML
-
-
-(Añadir la imagen del diagrama aquí)
-
-Clases mínimas requeridas:
-
-Jugador
-
-Ficha
-
-Tablero
-
-Dado
-
-Partida
-
-Turno
-
-
-
-### 4.2 Atributos y Métodos Clave
-Jugador
-
-Atributos: nombre, color, fichas
+### Jugador
+Atributos: nombre, color, fichas  
 Métodos: moverFicha(), lanzarDado()
 
-Ficha
-
-Atributos: posición, estado (base, camino, meta)
+### Ficha
+Atributos: posición, estado  
 Métodos: mover(), entrarMeta()
 
-Tablero
-
-Atributos: casillas, zonasSeguras, casas
+### Tablero
+Atributos: casillas, zonasSeguras  
 Métodos: validarMovimiento(), obtenerCasilla()
 
-Dado
-
-Atributos: valor
+### Dado
+Atributos: valor  
 Métodos: lanzar()
 
-Partida
-
-Atributos: jugadores, turnoActual, estado
+### Partida
+Atributos: jugadores, turnoActual  
 Métodos: iniciar(), cambiarTurno(), verificarGanador()
 
-Turno
-
-Atributos: jugadorActual
+### Turno
+Atributos: jugadorActual  
 Métodos: avanzar(), esTurno()
 
-### 4.3 Relaciones entre las clases
+## 4.3 Relaciones Entre Clases
+- Partida contiene Jugadores.
+- Jugador tiene Fichas.
+- Ficha pertenece a Jugador.
+- Tablero contiene posiciones y reglas.
+- Turno administra quién juega.
+- Dado apoya la lógica de turno.
 
-Partida contiene Jugadores.
-
-Jugador tiene varias Fichas.
-
-Ficha pertenece a un Jugador.
-
-Tablero gestiona posiciones de Fichas.
-
-Turno controla el jugador actual.
-
-Dado apoya la lógica del turno.
-
-
-
-### 4.4 Reglas de negocio implementadas
-
-Una ficha solo sale con un 5.
-
-No se puede mover una ficha que ya está en meta.
-
-Si una ficha cae sobre otra enemiga, la come y la regresa a casa.
-
-En casillas seguras no se pueden capturar fichas.
-
-Si todas las fichas están en meta, el jugador gana.
-
-El turno cambia luego de un movimiento válido.
+## 4.4 Reglas de Negocio Implementadas
+- Una ficha solo sale con un 5.
+- No puede moverse una ficha que está en meta.
+- Si una ficha cae en otra enemiga, la come.
+- Las casillas seguras no permiten capturas.
+- Todas las fichas en meta = victoria del jugador.
