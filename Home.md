@@ -2,6 +2,12 @@
 
 
 
+
+
+
+
+
+
 ## Título del Proyecto
 Parchís – Implementación con Arquitectura Blackboard
 
