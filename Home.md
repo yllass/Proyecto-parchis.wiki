@@ -48,8 +48,6 @@ El proyecto utiliza la arquitectura Blackboard. Este estilo se basa en un espaci
 | Motor de Reglas | Validación de reglas del Parchís | Java |
 | Módulo de Dado | Generación de tiradas | Random |
 
-md
-Copiar código
 # 3. Patrones de Diseño Aplicados
 
 ## 3.1 Patrón MVC
