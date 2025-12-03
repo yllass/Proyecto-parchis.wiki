@@ -1,220 +1,239 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>1. Página Principal (Home)</h1>
-<blockquote>
-<p><strong>Aquí debes completar lo que diga: (añadir)</strong></p>
-</blockquote>
-<h2><strong>1.1 Título del Proyecto</strong></h2>
-<p><strong>Parchís Multiplayer – Arquitectura Blackboard</strong></p>
-<h2><strong>1.2 Nombre del Curso</strong></h2>
-<p><strong>(Añadir aquí el nombre exacto del curso)</strong></p>
-<h2><strong>1.3 Integrantes del Equipo</strong></h2>
-
-Nombre Completo | ID | Rol
+<!--StartFragment--><h1 data-start="263" data-end="333"><strong data-start="265" data-end="331">DOCUMENTACIÓN DEL PROYECTO – PARCHÍS (ARQUITECTURA BLACKBOARD)</strong></h1>
+<p data-start="334" data-end="393"><em data-start="334" data-end="393">(Archivo completo para luego separar en páginas del Wiki)</em></p>
+<hr data-start="395" data-end="398">
+<h1 data-start="400" data-end="432"><strong data-start="402" data-end="432">1. Página Principal (Home)</strong></h1>
+<h2 data-start="434" data-end="462"><strong data-start="437" data-end="460">Título del Proyecto</strong></h2>
+<p data-start="463" data-end="515">Parchís – Implementación con Arquitectura Blackboard</p>
+<h2 data-start="517" data-end="542"><strong data-start="520" data-end="540">Nombre del Curso</strong></h2>
+<p data-start="543" data-end="567">Arquitectura de Software</p>
+<h2 data-start="569" data-end="600"><strong data-start="572" data-end="598">Integrantes del Equipo</strong></h2>
+<ul data-start="601" data-end="660">
+<li data-start="601" data-end="660">
+<p data-start="603" data-end="660">Nombre completo – ID – Rol<br data-start="629" data-end="632">
+<em data-start="632" data-end="660">(Agregar tus nombres aquí)</em></p>
+</li>
+</ul>
+<h2 data-start="662" data-end="703"><strong data-start="665" data-end="701">Enlace al Repositorio del Código</strong></h2>
+<p data-start="704" data-end="730"><em data-start="704" data-end="730">(Agregar el enlace aquí)</em></p>
+<h2 data-start="732" data-end="771"><strong data-start="735" data-end="769">Descripción Breve del Proyecto</strong></h2>
+<p data-start="772" data-end="1045">Juego de Parchís desarrollado en Java, aplicando la arquitectura Blackboard. El sistema permite gestionar jugadores, fichas, movimientos, turnos y reglas del juego. Incluye interfaz gráfica, controladores y un módulo central (Blackboard) que coordina todos los componentes.</p>
+<hr data-start="1047" data-end="1050">
+<h1 data-start="1052" data-end="1085"><strong data-start="1054" data-end="1085">2. Arquitectura del Sistema</strong></h1>
+<h2 data-start="1087" data-end="1123"><strong data-start="1090" data-end="1121">2.1 Diagrama de Componentes</strong></h2>
+<p data-start="1124" data-end="1168"><em data-start="1124" data-end="1168">(Aquí debes añadir tu imagen del diagrama)</em></p>
+<h2 data-start="1170" data-end="1205"><strong data-start="1173" data-end="1203">2.2 Diagrama de Despliegue</strong></h2>
+<p data-start="1206" data-end="1250"><em data-start="1206" data-end="1250">(Aquí debes añadir tu imagen del diagrama)</em></p>
+<h2 data-start="1252" data-end="1311"><strong data-start="1255" data-end="1309">2.3 Descripción del Estilo Arquitectónico Asignado</strong></h2>
+<p data-start="1312" data-end="1556">La arquitectura utilizada en el proyecto es <strong data-start="1356" data-end="1370">Blackboard</strong>.<br data-start="1371" data-end="1374">
+Este estilo se basa en un espacio de datos central (el Blackboard) donde los componentes especializados depositan y consultan información para resolver un problema colaborativamente.</p>
+<h2 data-start="1558" data-end="1626"><strong data-start="1561" data-end="1624">2.4 Aplicación de la Arquitectura Blackboard en el Proyecto</strong></h2>
+<ul data-start="1627" data-end="2138">
+<li data-start="1627" data-end="1739">
+<p data-start="1629" data-end="1739">El <strong data-start="1632" data-end="1646">Blackboard</strong> funciona como el estado central del juego: tablero, turnos, posiciones de fichas y reglas.</p>
+</li>
+<li data-start="1740" data-end="1875">
+<p data-start="1742" data-end="1875">Los módulos colaboradores (controladores, lógica de movimiento, reglas, validaciones) leen y escriben información en el Blackboard.</p>
+</li>
+<li data-start="1876" data-end="2057">
+<p data-start="1878" data-end="2057">El sistema avanza cuando los colaboradores detectan que su condición se cumple y aportan una solución parcial (movimiento válido, captura, salida de base, llegada a meta, etc.).</p>
+</li>
+<li data-start="2058" data-end="2138">
+<p data-start="2060" data-end="2138">El flujo del juego es emergente a partir de las contribuciones de los módulos.</p>
+</li>
+</ul>
+<h2 data-start="2140" data-end="2198"><strong data-start="2143" data-end="2198">2.5 Componentes Principales y sus Responsabilidades</strong></h2>
+<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
+Componente | Responsabilidad | Tecnología utilizada
 -- | -- | --
-Esther Alicia Félix Gil | 252369 | Programador
-Javier Sabdiel Zamudio Corona | 251925 | Programador
+Servidor de Juego (Blackboard) | Mantiene estado del tablero, fichas, turnos, reglas | Java
+Cliente | Interfaz gráfica del usuario | Java Swing / JavaFX
+Gestor de Partidas | Control de sesiones, estado de partidas | SessionManager.java
+Controlador de Juego | Manejo de eventos, coordinación entre vista y modelo | ControladorJuego.java
+Motor de Reglas | Verifica movimientos válidos, colisiones, salidas | Java
+Módulo de Dado | Genera tiradas aleatorias | Java (Random)
 
-<html>
-<body>
-<!--StartFragment--><h2 data-pm-slice="1 3 []"><strong><span>1.4 Enlace al Repositorio</span></strong></h2><blockquote><p><strong><span>Pega aquí el link del repo de GitHub</span></strong></p></blockquote><h2><strong><span>1.5 Descripción Breve del Proyecto</span></strong></h2><p><span>Este proyecto implementa el juego </span><strong><span>Parchís</span></strong><span> utilizando la </span><strong><span>arquitectura Blackboard</span></strong><span>, donde un repositorio central almacena el estado del juego y varias fuentes de conocimiento procesan la información para determinar reglas, movimientos, interfaz y turnos.</span></p><div><hr></div><h1><span>2. Arquitectura del Sistema</span></h1><p><em><span>(Esta será una página distinta en tu Wiki)</span></em></p><h2><strong><span>2.1 Diagrama de Componentes</span></strong></h2><blockquote><p><strong><span>Añadir imagen del diagrama</span></strong></p></blockquote><h2><strong><span>2.2 Diagrama de Despliegue</span></strong></h2><blockquote><p><strong><span>Añadir imagen del diagrama</span></strong></p></blockquote><h2><strong><span>2.3 Estilo Arquitectónico Asignado</span></strong></h2><p><strong><span>Blackboard</span></strong></p><h2><strong><span>2.4 Explicación del Estilo Arquitectónico y su Aplicación al Proyecto</span></strong></h2><p><span>El estilo </span><strong><span>Blackboard</span></strong><span> organiza al sistema en:</span></p><ul data-spread="false"><li><p><span>Un </span><em><span>Blackboard</span></em><span> que contiene el estado del juego.</span></p></li><li><p><span>Varias </span><em><span>Knowledge Sources</span></em><span> (módulos especializados).</span></p></li><li><p><span>Un </span><em><span>Control Shell</span></em><span> que decide qué módulo se activa según el estado.</span></p></li></ul><h3><span>Aplicado a Parchís:</span></h3><ul data-spread="false"><li><p><strong><span>Blackboard:</span></strong><span> estado del juego (fichas, tablero, turno, dado).</span></p></li><li><p><strong><span>KS-Reglas:</span></strong><span> valida movimientos.</span></p></li><li><p><strong><span>KS-Dado:</span></strong><span> genera tiradas.</span></p></li><li><p><strong><span>KS-Turno:</span></strong><span> cambia turno.</span></p></li><li><p><strong><span>KS-UI:</span></strong><span> comunica acciones desde la vista.</span></p></li><li><p><strong><span>ControlShell:</span></strong><span> coordina qué KS se activa y cuándo.</span></p></li></ul><h2><strong><span>2.5 Componentes y Responsabilidades</span></strong></h2>
-Componente | Responsabilidad | Tecnología
--- | -- | --
-Servidor de Juego | Gestiona reglas y movimientos | Java
-Cliente | Interfaz del jugador | JavaFX / HTML-CSS-JS
-Gestor de Partidas | Control de sesiones y estado | SessionManager.java
-ControlShell | Coordina ejecución | Java
-KS-Reglas | Valida acciones del jugador | Java
-KS-Dado | Maneja el dado | Java
-KS-UI | Comunicación con usuario | JavaFX
-
-<!--EndFragment-->
-</body>
-</html>
-
-<hr>
-<h1>3. Patrones de Diseño Aplicados</h1>
-<p><em>(Página separada en tu Wiki)</em></p>
-<h2><strong>3.1 Patrón MVC</strong></h2>
-<h3><strong>3.1.1 Diagrama UML</strong></h3>
-<blockquote>
-<p><strong>Añadir imagen del diagrama Modelo–Vista–Controlador</strong></p>
-</blockquote>
-<h3><strong>3.1.2 Modelo (Clases del modelo)</strong></h3>
-<ul>
-<li>
-<p>Jugador</p>
+</div></div>
+<p data-start="2807" data-end="2852"><em data-start="2807" data-end="2852">(Puedes añadir o quitar según tu proyecto.)</em></p>
+<hr data-start="2854" data-end="2857">
+<h1 data-start="2859" data-end="2896"><strong data-start="2861" data-end="2896">3. Patrones de Diseño Aplicados</strong></h1>
+<h2 data-start="2898" data-end="2919"><strong data-start="2901" data-end="2919">3.1 Patrón MVC</strong></h2>
+<h3 data-start="2921" data-end="2978"><strong data-start="2925" data-end="2976">3.1.1 Diagrama UML (Modelo, Vista, Controlador)</strong></h3>
+<p data-start="2979" data-end="3007"><em data-start="2979" data-end="3007">(Coloca tu diagrama aquí.)</em></p>
+<h3 data-start="3009" data-end="3056"><strong data-start="3013" data-end="3054">3.1.2 Clases que pertenecen al Modelo</strong></h3>
+<ul data-start="3057" data-end="3145">
+<li data-start="3057" data-end="3068">
+<p data-start="3059" data-end="3068">Jugador</p>
 </li>
-<li>
-<p>Ficha</p>
+<li data-start="3069" data-end="3078">
+<p data-start="3071" data-end="3078">Ficha</p>
 </li>
-<li>
-<p>Tablero</p>
+<li data-start="3079" data-end="3090">
+<p data-start="3081" data-end="3090">Tablero</p>
 </li>
-<li>
-<p>Dado</p>
+<li data-start="3091" data-end="3099">
+<p data-start="3093" data-end="3099">Dado</p>
 </li>
-<li>
-<p>Casilla</p>
+<li data-start="3100" data-end="3111">
+<p data-start="3102" data-end="3111">Partida</p>
 </li>
-<li>
-<p>Partida</p>
+<li data-start="3112" data-end="3121">
+<p data-start="3114" data-end="3121">Turno</p>
 </li>
-<li>
-<p>Turno</p>
+<li data-start="3122" data-end="3145">
+<p data-start="3124" data-end="3145">Estado del Blackboard</p>
 </li>
 </ul>
-<h3><strong>3.1.3 Vista</strong></h3>
-<ul>
-<li>
-<p>Tablero gráfico</p>
+<h3 data-start="3147" data-end="3195"><strong data-start="3151" data-end="3193">3.1.3 Clases que pertenecen a la Vista</strong></h3>
+<ul data-start="3196" data-end="3259">
+<li data-start="3196" data-end="3212">
+<p data-start="3198" data-end="3212">VistaConsola</p>
 </li>
-<li>
-<p>Ventanas del juego</p>
+<li data-start="3213" data-end="3229">
+<p data-start="3215" data-end="3229">VistaGrafica</p>
 </li>
-<li>
-<p>Botones de acciones</p>
-</li>
-</ul>
-<h3><strong>3.1.4 Controlador</strong></h3>
-<ul>
-<li>
-<p>ControladorJuego</p>
-</li>
-<li>
-<p>ControlShell (coordinación)</p>
+<li data-start="3230" data-end="3259">
+<p data-start="3232" data-end="3259">Pantallas y elementos de UI</p>
 </li>
 </ul>
-<h3><strong>3.1.5 Justificación del uso de MVC</strong></h3>
-<p>MVC ayuda a:</p>
-<ul>
-<li>
-<p>Separar reglas del diseño visual.</p>
+<h3 data-start="3261" data-end="3313"><strong data-start="3265" data-end="3311">3.1.4 Clases que pertenecen al Controlador</strong></h3>
+<ul data-start="3314" data-end="3376">
+<li data-start="3314" data-end="3334">
+<p data-start="3316" data-end="3334">ControladorJuego</p>
 </li>
-<li>
-<p>Reducir acoplamiento.</p>
+<li data-start="3335" data-end="3357">
+<p data-start="3337" data-end="3357">ControladorTablero</p>
 </li>
-<li>
-<p>Facilitar pruebas y mantenimiento.</p>
-</li>
-</ul>
-<hr>
-<h2><strong>3.2 Patrón Dispatcher (Front Controller)</strong></h2>
-<h3><strong>3.2.1 Descripción del Dispatcher</strong></h3>
-<p>Centraliza las peticiones del usuario y las dirige al controlador adecuado.</p>
-<h3><strong>3.2.2 Ejemplo (obligatorio)</strong></h3>
-<p>"Cuando el jugador hace clic en <strong>Lanzar Dado</strong>, el Dispatcher recibe el evento y activa KS-Dado. Luego el ControlShell evalúa el estado y notifica a KS-Reglas para determinar los movimientos válidos."</p>
-<h3><strong>3.2.3 Beneficios</strong></h3>
-<ul>
-<li>
-<p>Centralización</p>
-</li>
-<li>
-<p>Seguridad</p>
-</li>
-<li>
-<p>Trazabilidad</p>
+<li data-start="3358" data-end="3376">
+<p data-start="3360" data-end="3376">ControladorTurno</p>
 </li>
 </ul>
-<hr>
-<h1>4. Diseño del Modelo Arquitectónico</h1>
-<p><em>(Página separada en tu Wiki)</em></p>
-<h2><strong>4.1 Diagrama de Clases UML</strong></h2>
-<blockquote>
-<p><strong>Añadir imagen del diagrama con:</strong> Jugador, Ficha, Tablero, Dado, Partida, Turno</p>
-</blockquote>
-<h2><strong>4.2 Atributos y Métodos Clave por Clase</strong></h2>
-<h3><strong>Jugador</strong></h3>
-<ul>
-<li>
-<p>Atributos: nombre, color, fichas</p>
+<h3 data-start="3378" data-end="3422"><strong data-start="3382" data-end="3420">3.1.5 Justificación del Patrón MVC</strong></h3>
+<p data-start="3423" data-end="3616">MVC permite separar la lógica del juego, la interfaz gráfica y los controladores.<br data-start="3504" data-end="3507">
+Esto reduce el acoplamiento, facilita actualizaciones independientes y mejora la mantenibilidad del proyecto.</p>
+<hr data-start="3618" data-end="3621">
+<h2 data-start="3623" data-end="3670"><strong data-start="3626" data-end="3670">3.2 Patrón Dispatcher (Front Controller)</strong></h2>
+<h3 data-start="3672" data-end="3710"><strong data-start="3676" data-end="3708">3.2.1 Descripción del Patrón</strong></h3>
+<p data-start="3711" data-end="3876">El Dispatcher controla todas las peticiones desde la vista hacia el sistema.<br data-start="3787" data-end="3790">
+Centraliza la ejecución de eventos del usuario y decide qué componente debe responder.</p>
+<h3 data-start="3878" data-end="3908"><strong data-start="3882" data-end="3906">3.2.2 Ejemplo de Uso</strong></h3>
+<p data-start="3909" data-end="3956">Cuando un jugador hace clic en <strong data-start="3940" data-end="3955">Lanzar Dado</strong>:</p>
+<ol data-start="3958" data-end="4184">
+<li data-start="3958" data-end="4002">
+<p data-start="3961" data-end="4002">La Vista envía la acción al Dispatcher.</p>
 </li>
-<li>
-<p>Métodos: moverFicha(), puedeMover()</p>
+<li data-start="4003" data-end="4043">
+<p data-start="4006" data-end="4043">El Dispatcher identifica el evento.</p>
 </li>
-</ul>
-<h3><strong>Ficha</strong></h3>
-<ul>
-<li>
-<p>Atributos: id, color, posición</p>
+<li data-start="4044" data-end="4087">
+<p data-start="4047" data-end="4087">El ControladorJuego ejecuta la acción.</p>
 </li>
-<li>
-<p>Métodos: mover(), volverACasa()</p>
+<li data-start="4088" data-end="4137">
+<p data-start="4091" data-end="4137">El Blackboard se actualiza con el resultado.</p>
 </li>
-</ul>
-<h3><strong>Tablero</strong></h3>
-<ul>
-<li>
-<p>Atributos: casillas, rutas</p>
+<li data-start="4138" data-end="4184">
+<p data-start="4141" data-end="4184">La Vista muestra el nuevo estado del juego.</p>
 </li>
-<li>
-<p>Métodos: obtenerCasilla(), moverFicha()</p>
+</ol>
+<h3 data-start="4186" data-end="4227"><strong data-start="4190" data-end="4225">3.2.3 Beneficios del Dispatcher</strong></h3>
+<ul data-start="4228" data-end="4368">
+<li data-start="4228" data-end="4256">
+<p data-start="4230" data-end="4256">Centralización del flujo</p>
 </li>
-</ul>
-<h3><strong>Dado</strong></h3>
-<ul>
-<li>
-<p>Atributos: valor</p>
+<li data-start="4257" data-end="4296">
+<p data-start="4259" data-end="4296">Mayor seguridad al validar acciones</p>
 </li>
-<li>
-<p>Métodos: tirar()</p>
+<li data-start="4297" data-end="4339">
+<p data-start="4299" data-end="4339">Registro y trazabilidad de movimientos</p>
+</li>
+<li data-start="4340" data-end="4368">
+<p data-start="4342" data-end="4368">Manejo uniforme de eventos</p>
 </li>
 </ul>
-<h3><strong>Partida</strong></h3>
-<ul>
-<li>
-<p>Atributos: jugadores, tablero, turnoActual</p>
+<hr data-start="4370" data-end="4373">
+<h1 data-start="4375" data-end="4416"><strong data-start="4377" data-end="4416">4. Diseño del Modelo Arquitectónico</strong></h1>
+<h2 data-start="4418" data-end="4453"><strong data-start="4421" data-end="4451">4.1 Diagrama de Clases UML</strong></h2>
+<p data-start="4454" data-end="4492"><em data-start="4454" data-end="4492">(Añadir la imagen del diagrama aquí)</em></p>
+<p data-start="4494" data-end="4520">Clases mínimas requeridas:</p>
+<ul data-start="4521" data-end="4585">
+<li data-start="4521" data-end="4532">
+<p data-start="4523" data-end="4532">Jugador</p>
 </li>
-<li>
-<p>Métodos: cambiarTurno(), aplicarMovimiento()</p>
+<li data-start="4533" data-end="4542">
+<p data-start="4535" data-end="4542">Ficha</p>
 </li>
-</ul>
-<h3><strong>Turno</strong></h3>
-<ul>
-<li>
-<p>Atributos: jugadorActual</p>
+<li data-start="4543" data-end="4554">
+<p data-start="4545" data-end="4554">Tablero</p>
 </li>
-<li>
-<p>Métodos: siguiente()</p>
+<li data-start="4555" data-end="4563">
+<p data-start="4557" data-end="4563">Dado</p>
 </li>
-</ul>
-<h2><strong>4.3 Relaciones entre Clases</strong></h2>
-<ul>
-<li>
-<p>Jugador tiene 4 Fichas</p>
+<li data-start="4564" data-end="4575">
+<p data-start="4566" data-end="4575">Partida</p>
 </li>
-<li>
-<p>Tablero contiene Casillas</p>
-</li>
-<li>
-<p>Partida contiene Turno</p>
-</li>
-<li>
-<p>Ficha pertenece a un Jugador</p>
+<li data-start="4576" data-end="4585">
+<p data-start="4578" data-end="4585">Turno</p>
 </li>
 </ul>
-<h2><strong>4.4 Reglas de Negocio Implementadas</strong></h2>
-<ul>
-<li>
-<p>La ficha sale con 5</p>
+<h2 data-start="4587" data-end="4623"><strong data-start="4590" data-end="4623">4.2 Atributos y Métodos Clave</strong></h2>
+<h3 data-start="4625" data-end="4642"><strong data-start="4629" data-end="4640">Jugador</strong></h3>
+<p data-start="4643" data-end="4713">Atributos: nombre, color, fichas<br data-start="4675" data-end="4678">
+Métodos: moverFicha(), lanzarDado()</p>
+<h3 data-start="4715" data-end="4730"><strong data-start="4719" data-end="4728">Ficha</strong></h3>
+<p data-start="4731" data-end="4812">Atributos: posición, estado (base, camino, meta)<br data-start="4779" data-end="4782">
+Métodos: mover(), entrarMeta()</p>
+<h3 data-start="4814" data-end="4831"><strong data-start="4818" data-end="4829">Tablero</strong></h3>
+<p data-start="4832" data-end="4921">Atributos: casillas, zonasSeguras, casas<br data-start="4872" data-end="4875">
+Métodos: validarMovimiento(), obtenerCasilla()</p>
+<h3 data-start="4923" data-end="4937"><strong data-start="4927" data-end="4935">Dado</strong></h3>
+<p data-start="4938" data-end="4974">Atributos: valor<br data-start="4954" data-end="4957">
+Métodos: lanzar()</p>
+<h3 data-start="4976" data-end="4993"><strong data-start="4980" data-end="4991">Partida</strong></h3>
+<p data-start="4994" data-end="5092">Atributos: jugadores, turnoActual, estado<br data-start="5035" data-end="5038">
+Métodos: iniciar(), cambiarTurno(), verificarGanador()</p>
+<h3 data-start="5094" data-end="5109"><strong data-start="5098" data-end="5107">Turno</strong></h3>
+<p data-start="5110" data-end="5166">Atributos: jugadorActual<br data-start="5134" data-end="5137">
+Métodos: avanzar(), esTurno()</p>
+<h2 data-start="5168" data-end="5208"><strong data-start="5171" data-end="5206">4.3 Relaciones entre las clases</strong></h2>
+<ul data-start="5209" data-end="5434">
+<li data-start="5209" data-end="5242">
+<p data-start="5211" data-end="5242">Partida <em data-start="5219" data-end="5229">contiene</em> Jugadores.</p>
 </li>
-<li>
-<p>No se mueve si está en meta</p>
+<li data-start="5243" data-end="5277">
+<p data-start="5245" data-end="5277">Jugador <em data-start="5253" data-end="5260">tiene</em> varias Fichas.</p>
 </li>
-<li>
-<p>Casillas seguras no permiten capturas</p>
+<li data-start="5278" data-end="5313">
+<p data-start="5280" data-end="5313">Ficha <em data-start="5286" data-end="5297">pertenece</em> a un Jugador.</p>
 </li>
-<li>
-<p>Bloqueo doble no permite pasar</p>
+<li data-start="5314" data-end="5358">
+<p data-start="5316" data-end="5358">Tablero <em data-start="5324" data-end="5334">gestiona</em> posiciones de Fichas.</p>
 </li>
-<li>
-<p>Con 6 repite turno</p>
+<li data-start="5359" data-end="5398">
+<p data-start="5361" data-end="5398">Turno <em data-start="5367" data-end="5377">controla</em> el jugador actual.</p>
 </li>
-<li>
-<p>Tres 6 seguidos regresan ficha a casa</p>
+<li data-start="5399" data-end="5434">
+<p data-start="5401" data-end="5434">Dado <em data-start="5406" data-end="5413">apoya</em> la lógica del turno.</p>
 </li>
 </ul>
-<hr>
-<p><em>(Documento actualizado y listo para separarse por páginas en tu Wiki.)</em></p></body></html><!--EndFragment-->
+<h2 data-start="5436" data-end="5480"><strong data-start="5439" data-end="5478">4.4 Reglas de negocio implementadas</strong></h2>
+<ul data-start="5481" data-end="5800">
+<li data-start="5481" data-end="5518">
+<p data-start="5483" data-end="5518">Una ficha solo sale con un <strong data-start="5510" data-end="5515">5</strong>.</p>
+</li>
+<li data-start="5519" data-end="5571">
+<p data-start="5521" data-end="5571">No se puede mover una ficha que ya está en meta.</p>
+</li>
+<li data-start="5572" data-end="5641">
+<p data-start="5574" data-end="5641">Si una ficha cae sobre otra enemiga, la come y la regresa a casa.</p>
+</li>
+<li data-start="5642" data-end="5695">
+<p data-start="5644" data-end="5695">En casillas seguras no se pueden capturar fichas.</p>
+</li>
+<li data-start="5696" data-end="5751">
+<p data-start="5698" data-end="5751">Si todas las fichas están en meta, el jugador gana.</p>
+</li>
+<li data-start="5752" data-end="5800">
+<p data-start="5754" data-end="5800">El turno cambia luego de un movimiento válido.</p></li></ul><!--EndFragment-->
 </body>
 </html>
