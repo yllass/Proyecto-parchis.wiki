@@ -9,10 +9,8 @@
 
 Nombre Completo | ID | Rol
 -- | -- | --
-Ejemplo 1 | 000000 | Programador Backend
-Ejemplo 2 | 000000 | Diseñador de Modelo
-Ejemplo 3 | 000000 | Tester y Documentación
-Ejemplo 4 | 000000 | Frontend y UI
+Esther Alicia Félix Gil | 252369| Programador 
+Javier Sabdiel Zamudio Corona | 251925| Programador
 
 
 <hr>
