@@ -190,6 +190,6 @@ https://github.com/yllass/Proyecto-parchis/wiki/2.-Arquitectura-del-Sistema
 </li>
 </ul>
 <hr>
-<p><em>(Fin del wiki solicitado. Si deseas, puedo generar los diagramas y agregarlos al documento.)</em></p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
