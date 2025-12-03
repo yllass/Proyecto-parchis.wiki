@@ -18,53 +18,6 @@ Juego de Parchís desarrollado en Java, utilizando el estilo arquitectónico Bla
 
 
 
-# 3. Patrones de Diseño Aplicados
-
-## 3.1 Patrón MVC
-
-### 3.1.1 Diagrama UML
-(Añadir imagen aquí)
-
-### 3.1.2 Clases del Modelo
-- Jugador
-- Ficha
-- Tablero
-- Dado
-- Partida
-- Turno
-- Estado central (Blackboard)
-
-### 3.1.3 Clases de la Vista
-- VistaConsola
-- VistaGrafica
-- Pantallas de UI
-
-### 3.1.4 Clases del Controlador
-- ControladorJuego
-- ControladorTurno
-- ControladorTablero
-
-### 3.1.5 Justificación del Uso de MVC
-El patrón MVC separa la lógica, la interfaz y el control. Reduce acoplamiento, mejora la mantenibilidad y permite modificar partes del sistema sin afectar otras.
-
-## 3.2 Patrón Dispatcher (Front Controller)
-
-### 3.2.1 Descripción
-El Dispatcher centraliza todas las acciones del usuario desde la vista, decidiendo qué controlador maneja cada evento.
-
-### 3.2.2 Ejemplo de Uso
-Cuando un jugador presiona “Lanzar Dado”:
-1. La Vista envía el evento al Dispatcher.
-2. El Dispatcher identifica la acción.
-3. Llama a ControladorJuego.
-4. Se actualiza el Blackboard.
-5. La Vista se actualiza con la nueva información.
-
-### 3.2.3 Beneficios
-- Centralización
-- Seguridad
-- Control de acciones
-- Trazabilidad
 
 # 4. Diseño del Modelo Arquitectónico
 
