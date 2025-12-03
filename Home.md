@@ -1,8 +1,7 @@
-# 1. Página Principal (Home)<br>
-
+# 1. Página Principal (Home)
 
 ## Título del Proyecto<br>
-Parchís – Implementación con Arquitectura Blackboard<br>
+Parchís – Implementación con Arquitectura Blackboard
 
 ## Nombre del Curso
 Arquitectura de Software
@@ -19,8 +18,6 @@ Arquitectura de Software
 ## Descripción Breve del Proyecto
 Juego de Parchís desarrollado en Java, utilizando el estilo arquitectónico Blackboard. El sistema administra jugadores, fichas, turnos y reglas a través de un módulo central, además de incluir interfaz gráfica y controladores independientes.
 
-md
-Copiar código
 # 2. Arquitectura del Sistema
 
 ## 2.1 Diagrama de Componentes
@@ -96,8 +93,6 @@ Cuando un jugador presiona “Lanzar Dado”:
 - Control de acciones
 - Trazabilidad
 
-md
-Copiar código
 # 4. Diseño del Modelo Arquitectónico
 
 ## 4.1 Diagrama de Clases UML
