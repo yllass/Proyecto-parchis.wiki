@@ -14,7 +14,6 @@ Javier Sabdiel Zamudio Corona | 251925| Programador
 
 
 <hr>
-https://github.com/yllass/Proyecto-parchis/wiki/2.-Arquitectura-del-Sistema
 <h1>3. Patrones de Diseño Aplicados</h1>
 <h2><strong>a. Patrón MVC</strong></h2>
 <h3><strong>Diagrama UML sencillo</strong></h3>
