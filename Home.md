@@ -1,24 +1,34 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Home – Proyecto Parchís (Arquitectura Blackboard)</h1>
-<h2><strong>Título del Proyecto</strong></h2>
-<p><strong>Parchís Multiplayer – Sistema basado en Arquitectura Blackboard</strong></p>
-<h2><strong>Curso</strong></h2>
-<p>Arquitectura de Software</p>
-<h2><strong>Integrantes del equipo</strong></h2>
+<!--StartFragment--><html><head></head><body><h1>1. Página Principal (Home)</h1>
+<blockquote>
+<p><strong>Aquí debes completar lo que diga: (añadir)</strong></p>
+</blockquote>
+<h2><strong>1.1 Título del Proyecto</strong></h2>
+<p><strong>Parchís Multiplayer – Arquitectura Blackboard</strong></p>
+<h2><strong>1.2 Nombre del Curso</strong></h2>
+<p><strong>(Añadir aquí el nombre exacto del curso)</strong></p>
+<h2><strong>1.3 Integrantes del Equipo</strong></h2>
+<blockquote>
+<p><strong>Añadir nombres completos, ID y roles</strong></p>
+</blockquote>
 
 Nombre Completo | ID | Rol
 -- | -- | --
-Esther Alicia Félix Gil | 252369| Programador 
-Javier Sabdiel Zamudio Corona | 251925| Programador
+Esther Alicia Félix Gil | 252369 | Programador
+Javier Sabdiel Zamudio Corona | 251925 | Programador
+
 
 
 <hr>
 <h1>3. Patrones de Diseño Aplicados</h1>
-<h2><strong>a. Patrón MVC</strong></h2>
-<h3><strong>Diagrama UML sencillo</strong></h3>
-<p><em>(Enlaza o sube una imagen con un diagrama simple: Modelo – Vista – Controlador)</em></p>
-<h3><strong>¿Qué pertenece al Modelo?</strong></h3>
+<p><em>(Página separada en tu Wiki)</em></p>
+<h2><strong>3.1 Patrón MVC</strong></h2>
+<h3><strong>3.1.1 Diagrama UML</strong></h3>
+<blockquote>
+<p><strong>Añadir imagen del diagrama Modelo–Vista–Controlador</strong></p>
+</blockquote>
+<h3><strong>3.1.2 Modelo (Clases del modelo)</strong></h3>
 <ul>
 <li>
 <p>Jugador</p>
@@ -42,153 +52,157 @@ Javier Sabdiel Zamudio Corona | 251925| Programador
 <p>Turno</p>
 </li>
 </ul>
-<h3><strong>¿Qué pertenece a la Vista?</strong></h3>
+<h3><strong>3.1.3 Vista</strong></h3>
 <ul>
 <li>
-<p>Interfaz gráfica</p>
+<p>Tablero gráfico</p>
 </li>
 <li>
-<p>Render del tablero</p>
+<p>Ventanas del juego</p>
 </li>
 <li>
-<p>Botones para lanzar dado y mover fichas</p>
+<p>Botones de acciones</p>
 </li>
 </ul>
-<h3><strong>¿Qué pertenece al Controlador?</strong></h3>
+<h3><strong>3.1.4 Controlador</strong></h3>
 <ul>
 <li>
-<p>ControladorJuego (interpreta movimientos, recibe clics, llama a BlackBoard)</p>
+<p>ControladorJuego</p>
 </li>
 <li>
-<p>ControlShell (administra turnos y ejecución)</p>
+<p>ControlShell (coordinación)</p>
 </li>
 </ul>
-<h3><strong>Justificación — ¿Cómo ayuda MVC?</strong></h3>
+<h3><strong>3.1.5 Justificación del uso de MVC</strong></h3>
+<p>MVC ayuda a:</p>
 <ul>
 <li>
-<p>Separa la lógica de negocio del diseño visual.</p>
+<p>Separar reglas del diseño visual.</p>
 </li>
 <li>
-<p>Permite cambiar la interfaz sin tocar reglas.</p>
+<p>Reducir acoplamiento.</p>
 </li>
 <li>
-<p>Reduce acoplamiento entre componentes.</p>
+<p>Facilitar pruebas y mantenimiento.</p>
 </li>
 </ul>
 <hr>
-<h2><strong>b. Patrón Dispatcher</strong></h2>
-<h3><strong>Descripción del Dispatcher / Front Controller</strong></h3>
-<p>El Dispatcher recibe todas las solicitudes del usuario y decide qué controlador debe ejecutarse.</p>
-<h3><strong>Ejemplo de uso</strong></h3>
-<p>"Cuando un jugador hace clic en <strong>Lanzar Dado</strong>, el evento va al <strong>Dispatcher</strong>, quien decide activar KS-Dado, el cual genera un valor y lo registra en el Blackboard. Luego el ControlShell notifica a KS-Reglas para calcular los movimientos permitidos."</p>
-<h3><strong>Beneficios</strong></h3>
+<h2><strong>3.2 Patrón Dispatcher (Front Controller)</strong></h2>
+<h3><strong>3.2.1 Descripción del Dispatcher</strong></h3>
+<p>Centraliza las peticiones del usuario y las dirige al controlador adecuado.</p>
+<h3><strong>3.2.2 Ejemplo (obligatorio)</strong></h3>
+<p>"Cuando el jugador hace clic en <strong>Lanzar Dado</strong>, el Dispatcher recibe el evento y activa KS-Dado. Luego el ControlShell evalúa el estado y notifica a KS-Reglas para determinar los movimientos válidos."</p>
+<h3><strong>3.2.3 Beneficios</strong></h3>
 <ul>
 <li>
-<p><strong>Centralización:</strong> toda solicitud pasa por un solo punto.</p>
+<p>Centralización</p>
 </li>
 <li>
-<p><strong>Seguridad:</strong> más fácil validar entradas.</p>
+<p>Seguridad</p>
 </li>
 <li>
-<p><strong>Trazabilidad:</strong> permite registrar todo lo que pide el usuario.</p>
+<p>Trazabilidad</p>
 </li>
 </ul>
 <hr>
 <h1>4. Diseño del Modelo Arquitectónico</h1>
-<h2><strong>a. Diagrama de clases UML mínimo</strong></h2>
-<p><em>(Aquí colocarás una imagen con las clases: Jugador, Ficha, Tablero, Dado, Partida, Turno)</em></p>
-<h2><strong>b. Atributos y métodos clave</strong></h2>
-<h3><strong>Clase Jugador</strong></h3>
+<p><em>(Página separada en tu Wiki)</em></p>
+<h2><strong>4.1 Diagrama de Clases UML</strong></h2>
+<blockquote>
+<p><strong>Añadir imagen del diagrama con:</strong> Jugador, Ficha, Tablero, Dado, Partida, Turno</p>
+</blockquote>
+<h2><strong>4.2 Atributos y Métodos Clave por Clase</strong></h2>
+<h3><strong>Jugador</strong></h3>
 <ul>
 <li>
 <p>Atributos: nombre, color, fichas</p>
 </li>
 <li>
-<p>Métodos: <code inline="">moverFicha()</code>, <code inline="">obtenerMovimientos()</code></p>
+<p>Métodos: moverFicha(), puedeMover()</p>
 </li>
 </ul>
-<h3><strong>Clase Ficha</strong></h3>
+<h3><strong>Ficha</strong></h3>
 <ul>
 <li>
-<p>Atributos: id, color, posición, estado</p>
+<p>Atributos: id, color, posición</p>
 </li>
 <li>
-<p>Métodos: <code inline="">mover()</code>, <code inline="">reset()</code></p>
+<p>Métodos: mover(), volverACasa()</p>
 </li>
 </ul>
-<h3><strong>Clase Tablero</strong></h3>
+<h3><strong>Tablero</strong></h3>
 <ul>
 <li>
-<p>Atributos: casillas, rutas por color</p>
+<p>Atributos: casillas, rutas</p>
 </li>
 <li>
-<p>Métodos: <code inline="">obtenerCasilla()</code>, <code inline="">esSegura()</code>, <code inline="">moverFicha()</code></p>
+<p>Métodos: obtenerCasilla(), moverFicha()</p>
 </li>
 </ul>
-<h3><strong>Clase Dado</strong></h3>
+<h3><strong>Dado</strong></h3>
 <ul>
 <li>
-<p>Atributos: valor actual</p>
+<p>Atributos: valor</p>
 </li>
 <li>
-<p>Métodos: <code inline="">tirar()</code></p>
+<p>Métodos: tirar()</p>
 </li>
 </ul>
-<h3><strong>Clase Partida</strong></h3>
+<h3><strong>Partida</strong></h3>
 <ul>
 <li>
-<p>Atributos: jugadores, turnoActual, tablero, estado</p>
+<p>Atributos: jugadores, tablero, turnoActual</p>
 </li>
 <li>
-<p>Métodos: <code inline="">cambiarTurno()</code>, <code inline="">aplicarMovimiento()</code></p>
+<p>Métodos: cambiarTurno(), aplicarMovimiento()</p>
 </li>
 </ul>
-<h3><strong>Clase Turno</strong></h3>
+<h3><strong>Turno</strong></h3>
 <ul>
 <li>
 <p>Atributos: jugadorActual</p>
 </li>
 <li>
-<p>Métodos: <code inline="">siguiente()</code></p>
+<p>Métodos: siguiente()</p>
 </li>
 </ul>
-<h2><strong>c. Relaciones entre clases</strong></h2>
+<h2><strong>4.3 Relaciones entre Clases</strong></h2>
 <ul>
 <li>
-<p>Partida <strong>compone</strong> Turno</p>
+<p>Jugador tiene 4 Fichas</p>
 </li>
 <li>
-<p>Jugador <strong>posee</strong> 4 Fichas</p>
+<p>Tablero contiene Casillas</p>
 </li>
 <li>
-<p>Tablero <strong>contiene</strong> múltiples Casillas</p>
+<p>Partida contiene Turno</p>
 </li>
 <li>
-<p>Ficha <strong>está asociada</strong> al Tablero mediante su posición</p>
+<p>Ficha pertenece a un Jugador</p>
 </li>
 </ul>
-<h2><strong>d. Reglas de negocio implementadas</strong></h2>
+<h2><strong>4.4 Reglas de Negocio Implementadas</strong></h2>
 <ul>
 <li>
-<p>Una ficha <strong>solo puede salir</strong> con <strong>5</strong> (dependiendo variante).</p>
+<p>La ficha sale con 5</p>
 </li>
 <li>
-<p>Si una ficha está en <strong>meta</strong>, <strong>no puede moverse</strong>.</p>
+<p>No se mueve si está en meta</p>
 </li>
 <li>
-<p>Si la casilla es <strong>segura</strong>, <strong>no se puede capturar</strong>.</p>
+<p>Casillas seguras no permiten capturas</p>
 </li>
 <li>
-<p>Si hay un <strong>bloqueo doble</strong>, ninguna ficha puede pasar.</p>
+<p>Bloqueo doble no permite pasar</p>
 </li>
 <li>
-<p>Con un <strong>6</strong>, el jugador repite turno.</p>
+<p>Con 6 repite turno</p>
 </li>
 <li>
-<p>Con <strong>tres 6 seguidos</strong>, la ficha regresa a casa.</p>
+<p>Tres 6 seguidos regresan ficha a casa</p>
 </li>
 </ul>
 <hr>
-</body></html><!--EndFragment-->
+<p><em>(Documento actualizado y listo para separarse por páginas en tu Wiki.)</em></p></body></html><!--EndFragment-->
 </body>
 </html>
