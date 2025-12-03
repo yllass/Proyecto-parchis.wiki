@@ -16,32 +16,7 @@ Arquitectura de Software
 ## Descripción Breve del Proyecto
 Juego de Parchís desarrollado en Java, utilizando el estilo arquitectónico Blackboard. El sistema administra jugadores, fichas, turnos y reglas a través de un módulo central, además de incluir interfaz gráfica y controladores independientes.
 
-# 2. Arquitectura del Sistema
 
-## 2.1 Diagrama de Componentes
-(Añadir imagen aquí)
-
-## 2.2 Diagrama de Despliegue
-(Añadir imagen aquí)
-
-## 2.3 Descripción del Estilo Arquitectónico Asignado
-El proyecto utiliza la arquitectura Blackboard. Este estilo se basa en un espacio central de datos (Blackboard) donde diversos módulos colaboran depositando información parcial para resolver un problema.
-
-## 2.4 Aplicación del Estilo Arquitectónico al Proyecto
-- El Blackboard mantiene el estado del juego: tablero, fichas, turnos, y reglas.
-- Los módulos colaboradores interpretan los datos y realizan operaciones (validar movimiento, aplicar reglas, actualizar posiciones).
-- El flujo no es secuencial, sino colaborativo según el estado del Blackboard.
-
-## 2.5 Componentes Principales y Responsabilidades
-
-| Componente | Responsabilidad | Tecnología utilizada |
-|-----------|------------------|----------------------|
-| Servidor de Juego (Blackboard) | Estado global del juego | Java |
-| Cliente | Interfaz gráfica de usuario | Java Swing / JavaFX |
-| Gestor de Partidas | Sesiones, estado de partidas | SessionManager.java |
-| Controlador de Juego | Manejo de eventos | ControladorJuego.java |
-| Motor de Reglas | Validación de reglas del Parchís | Java |
-| Módulo de Dado | Generación de tiradas | Random |
 
 # 3. Patrones de Diseño Aplicados
 
