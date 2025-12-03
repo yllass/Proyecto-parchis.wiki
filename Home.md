@@ -9,9 +9,6 @@
 <h2><strong>1.2 Nombre del Curso</strong></h2>
 <p><strong>(Añadir aquí el nombre exacto del curso)</strong></p>
 <h2><strong>1.3 Integrantes del Equipo</strong></h2>
-<blockquote>
-<p><strong>Añadir nombres completos, ID y roles</strong></p>
-</blockquote>
 
 Nombre Completo | ID | Rol
 -- | -- | --
