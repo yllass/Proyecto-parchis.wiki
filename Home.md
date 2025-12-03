@@ -1,5 +1,6 @@
 # 1. Página Principal (Home)
 
+␣␣
 
 ## Título del Proyecto
 Parchís – Implementación con Arquitectura Blackboard
@@ -7,9 +8,11 @@ Parchís – Implementación con Arquitectura Blackboard
 ## Nombre del Curso
 Arquitectura de Software
 
+
 ## Integrantes del Equipo
 - Nombre completo – ID – Rol
 (Agregar aquí)
+
 
 ## Enlace al Repositorio del Código
 (Agregar aquí)
