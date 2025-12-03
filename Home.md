@@ -15,7 +15,22 @@ Nombre Completo | ID | Rol
 Esther Alicia Félix Gil | 252369 | Programador
 Javier Sabdiel Zamudio Corona | 251925 | Programador
 
+<html>
+<body>
+<!--StartFragment--><h2 data-pm-slice="1 3 []"><strong><span>1.4 Enlace al Repositorio</span></strong></h2><blockquote><p><strong><span>Pega aquí el link del repo de GitHub</span></strong></p></blockquote><h2><strong><span>1.5 Descripción Breve del Proyecto</span></strong></h2><p><span>Este proyecto implementa el juego </span><strong><span>Parchís</span></strong><span> utilizando la </span><strong><span>arquitectura Blackboard</span></strong><span>, donde un repositorio central almacena el estado del juego y varias fuentes de conocimiento procesan la información para determinar reglas, movimientos, interfaz y turnos.</span></p><div><hr></div><h1><span>2. Arquitectura del Sistema</span></h1><p><em><span>(Esta será una página distinta en tu Wiki)</span></em></p><h2><strong><span>2.1 Diagrama de Componentes</span></strong></h2><blockquote><p><strong><span>Añadir imagen del diagrama</span></strong></p></blockquote><h2><strong><span>2.2 Diagrama de Despliegue</span></strong></h2><blockquote><p><strong><span>Añadir imagen del diagrama</span></strong></p></blockquote><h2><strong><span>2.3 Estilo Arquitectónico Asignado</span></strong></h2><p><strong><span>Blackboard</span></strong></p><h2><strong><span>2.4 Explicación del Estilo Arquitectónico y su Aplicación al Proyecto</span></strong></h2><p><span>El estilo </span><strong><span>Blackboard</span></strong><span> organiza al sistema en:</span></p><ul data-spread="false"><li><p><span>Un </span><em><span>Blackboard</span></em><span> que contiene el estado del juego.</span></p></li><li><p><span>Varias </span><em><span>Knowledge Sources</span></em><span> (módulos especializados).</span></p></li><li><p><span>Un </span><em><span>Control Shell</span></em><span> que decide qué módulo se activa según el estado.</span></p></li></ul><h3><span>Aplicado a Parchís:</span></h3><ul data-spread="false"><li><p><strong><span>Blackboard:</span></strong><span> estado del juego (fichas, tablero, turno, dado).</span></p></li><li><p><strong><span>KS-Reglas:</span></strong><span> valida movimientos.</span></p></li><li><p><strong><span>KS-Dado:</span></strong><span> genera tiradas.</span></p></li><li><p><strong><span>KS-Turno:</span></strong><span> cambia turno.</span></p></li><li><p><strong><span>KS-UI:</span></strong><span> comunica acciones desde la vista.</span></p></li><li><p><strong><span>ControlShell:</span></strong><span> coordina qué KS se activa y cuándo.</span></p></li></ul><h2><strong><span>2.5 Componentes y Responsabilidades</span></strong></h2>
+Componente | Responsabilidad | Tecnología
+-- | -- | --
+Servidor de Juego | Gestiona reglas y movimientos | Java
+Cliente | Interfaz del jugador | JavaFX / HTML-CSS-JS
+Gestor de Partidas | Control de sesiones y estado | SessionManager.java
+ControlShell | Coordina ejecución | Java
+KS-Reglas | Valida acciones del jugador | Java
+KS-Dado | Maneja el dado | Java
+KS-UI | Comunicación con usuario | JavaFX
 
+<!--EndFragment-->
+</body>
+</html>
 
 <hr>
 <h1>3. Patrones de Diseño Aplicados</h1>
