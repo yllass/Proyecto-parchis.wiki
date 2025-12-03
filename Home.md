@@ -7,9 +7,16 @@ Arquitectura de Software
 
 
 ## Integrantes del Equipo
-- Nombre completo – ID – Rol
-(Agregar aquí)
+<html>
+<body>
+<!--StartFragment-->
+Nombre Completo | ID | Rol
+Esther Alicia Félix Gil | 252369 | Programadora
 
+
+<!--EndFragment-->
+</body>
+</html>
 
 ## Enlace al Repositorio del Código
 [text](url)https://github.com/yllass/Proyecto-parchis
