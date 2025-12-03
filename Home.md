@@ -1,8 +1,8 @@
-# 1. Página Principal (Home)
+# 1. Página Principal (Home)<br>
 
 
-## Título del Proyecto
-Parchís – Implementación con Arquitectura Blackboard
+## Título del Proyecto<br>
+Parchís – Implementación con Arquitectura Blackboard<br>
 
 ## Nombre del Curso
 Arquitectura de Software
